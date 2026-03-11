@@ -1,0 +1,7 @@
+name: DHCR API
+type: module
+description: 'DHCR API v2 endpoints.'
+package: DHCR
+core_version_requirement: ^11
+dependencies:
+  - dhcr_backend:dhcr_backend
