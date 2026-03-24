@@ -1,0 +1,260 @@
+dhcr_api.docs:
+  path: '/api/v1/docs'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::docs'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.openapi_json:
+  path: '/api/v1/openapi.json'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::openapiJson'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.courses_index:
+  path: '/api/v1/courses/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::coursesIndex'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.courses_count:
+  path: '/api/v1/courses/count'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::coursesCount'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.courses_view:
+  path: '/api/v1/courses/view/{courseId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::coursesView'
+  requirements:
+    _access: 'TRUE'
+    courseId: '\\d+'
+  methods: [GET]
+
+dhcr_api.countries_index:
+  path: '/api/v1/countries/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'countries'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.countries_view:
+  path: '/api/v1/countries/view/{countryId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'countries'
+    id_key: 'countryId'
+  requirements:
+    _access: 'TRUE'
+    countryId: '\\d+'
+  methods: [GET]
+
+dhcr_api.cities_index:
+  path: '/api/v1/cities/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'cities'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.cities_view:
+  path: '/api/v1/cities/view/{cityId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'cities'
+    id_key: 'cityId'
+  requirements:
+    _access: 'TRUE'
+    cityId: '\\d+'
+  methods: [GET]
+
+dhcr_api.institutions_index:
+  path: '/api/v1/institutions/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'institutions'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.institutions_view:
+  path: '/api/v1/institutions/view/{institutionId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'institutions'
+    id_key: 'institutionId'
+  requirements:
+    _access: 'TRUE'
+    institutionId: '\\d+'
+  methods: [GET]
+
+dhcr_api.languages_index:
+  path: '/api/v1/languages/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'languages'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.languages_view:
+  path: '/api/v1/languages/view/{languageId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'languages'
+    id_key: 'languageId'
+  requirements:
+    _access: 'TRUE'
+    languageId: '\\d+'
+  methods: [GET]
+
+dhcr_api.course_types_index:
+  path: '/api/v1/course_types/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'course_types'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.course_types_view:
+  path: '/api/v1/course_types/view/{courseTypeId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'course_types'
+    id_key: 'courseTypeId'
+  requirements:
+    _access: 'TRUE'
+    courseTypeId: '\\d+'
+  methods: [GET]
+
+dhcr_api.course_parent_types_index:
+  path: '/api/v1/course_parent_types/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'course_parent_types'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.course_parent_types_view:
+  path: '/api/v1/course_parent_types/view/{courseParentTypeId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'course_parent_types'
+    id_key: 'courseParentTypeId'
+  requirements:
+    _access: 'TRUE'
+    courseParentTypeId: '\\d+'
+  methods: [GET]
+
+dhcr_api.course_duration_units_index:
+  path: '/api/v1/course_duration_units/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'course_duration_units'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.course_duration_units_view:
+  path: '/api/v1/course_duration_units/view/{courseDurationUnitId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'course_duration_units'
+    id_key: 'courseDurationUnitId'
+  requirements:
+    _access: 'TRUE'
+    courseDurationUnitId: '\\d+'
+  methods: [GET]
+
+dhcr_api.deletion_reasons_index:
+  path: '/api/v1/deletion_reasons/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'deletion_reasons'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.deletion_reasons_view:
+  path: '/api/v1/deletion_reasons/view/{deletionReasonId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'deletion_reasons'
+    id_key: 'deletionReasonId'
+  requirements:
+    _access: 'TRUE'
+    deletionReasonId: '\\d+'
+  methods: [GET]
+
+dhcr_api.disciplines_index:
+  path: '/api/v1/disciplines/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'disciplines'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.disciplines_view:
+  path: '/api/v1/disciplines/view/{disciplineId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'disciplines'
+    id_key: 'disciplineId'
+  requirements:
+    _access: 'TRUE'
+    disciplineId: '\\d+'
+  methods: [GET]
+
+dhcr_api.tadirah_objects_index:
+  path: '/api/v1/tadirah_objects/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'tadirah_objects'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.tadirah_objects_view:
+  path: '/api/v1/tadirah_objects/view/{tadirahObjectId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'tadirah_objects'
+    id_key: 'tadirahObjectId'
+  requirements:
+    _access: 'TRUE'
+    tadirahObjectId: '\\d+'
+  methods: [GET]
+
+dhcr_api.tadirah_techniques_index:
+  path: '/api/v1/tadirah_techniques/index'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
+    resource: 'tadirah_techniques'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+dhcr_api.tadirah_techniques_view:
+  path: '/api/v1/tadirah_techniques/view/{tadirahTechniqueId}'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
+    resource: 'tadirah_techniques'
+    id_key: 'tadirahTechniqueId'
+  requirements:
+    _access: 'TRUE'
+    tadirahTechniqueId: '\\d+'
+  methods: [GET]
