@@ -32,6 +32,18 @@ final class ApiV1Controller extends ControllerBase {
     return $instance;
   }
 
+  /**
+   * Builds the API landing page.
+   *
+   * @return array<string, mixed>
+   *   A render array for the API index template.
+   */
+  public function index(): array {
+    return [
+      '#theme' => 'dhcr_api_index',
+    ];
+  }
+
   public function docs(Request $request): Response {
     $openapi_url = 'openapi.json';
     $openapi_url = htmlspecialchars($openapi_url, ENT_QUOTES, 'UTF-8');
@@ -121,7 +133,9 @@ HTML;
   }
 
   public function coursesIndex(Request $request): JsonResponse {
-    return new JsonResponse($this->fetchCourses($request));
+    return new JsonResponse([
+      'courses' => $this->fetchCourses($request, 0, TRUE),
+    ]);
   }
 
   public function coursesCount(Request $request): JsonResponse {
@@ -134,7 +148,9 @@ HTML;
       return $this->notFound($request);
     }
 
-    return new JsonResponse(reset($courses));
+    return new JsonResponse([
+      'course' => reset($courses),
+    ]);
   }
 
   public function masterIndex(string $resource, Request $request): JsonResponse {
@@ -181,7 +197,7 @@ HTML;
   /**
    * @return array<int, array<string, mixed>>
    */
-  private function fetchCourses(Request $request, int $single_id = 0): array {
+  private function fetchCourses(Request $request, int $single_id = 0, bool $published_only = FALSE): array {
     $query = $this->database->select('dhcr_course', 'c');
     $query->leftJoin('dhcr_country', 'co', 'co.id = c.country');
     $query->leftJoin('dhcr_city', 'ci', 'ci.id = c.city');
@@ -193,11 +209,12 @@ HTML;
     $query->leftJoin('dhcr_duration_unit', 'du', 'du.id = c.course_duration_unit');
 
     $query->fields('c', [
-      'id', 'title', 'description__value', 'department', 'access_requirements__value', 'ects',
+      'id', 'title', 'description__value', 'original_name', 'original_description__value',
+      'department', 'access_requirements__value', 'ects',
       'contact_name', 'contact_mail', 'course_url__uri', 'start_dates', 'duration', 'course_duration_unit',
       'recurring', 'course_type', 'online_course', 'language', 'institution', 'city', 'country',
       'approved', 'lon', 'lat', 'created', 'changed', 'active', 'archived', 'disciplines',
-      'tadirah_objects', 'tadirah_techniques',
+      'tadirah_objects', 'tadirah_techniques', 'last_reminder_sent',
     ]);
     $query->addField('co', 'name', 'country_name');
     $query->addField('co', 'iso2', 'country_iso2');
@@ -214,6 +231,11 @@ HTML;
 
     if ($single_id > 0) {
       $query->condition('c.id', $single_id);
+    }
+
+    if ($published_only) {
+      $query->condition('c.active', 1);
+      $query->condition('c.archived', 0);
     }
 
     $recent = $this->boolParam($request, 'recent');
@@ -274,6 +296,7 @@ HTML;
       $query->condition('c.changed', $end_ts, '<=');
     }
 
+    $external_resources = $this->externalResourcesByCourse($single_id);
     $rows = [];
     foreach ($query->execute() as $record) {
       $row = (array) $record;
@@ -312,11 +335,15 @@ HTML;
       $city_name = (string) (($row['city_name'] ?: $row['institution_city_name']) ?? '');
       $updated_ts = (int) ($row['changed'] ?? 0);
       $created_ts = (int) ($row['created'] ?? 0);
+      $last_reminder_ts = (int) ($row['last_reminder_sent'] ?? 0);
+      $course_id = (int) $row['id'];
 
       $course = [
-        'id' => (int) $row['id'],
+        'id' => $course_id,
         'name' => (string) ($row['title'] ?? ''),
         'description' => (string) ($row['description__value'] ?? ''),
+        'original_name' => (string) ($row['original_name'] ?? ''),
+        'original_description' => (string) ($row['original_description__value'] ?? ''),
         'department' => (string) ($row['department'] ?? ''),
         'access_requirements' => (string) ($row['access_requirements__value'] ?? ''),
         'ects' => $row['ects'] !== NULL ? (float) $row['ects'] : NULL,
@@ -334,16 +361,19 @@ HTML;
         'recurring' => ((int) ($row['recurring'] ?? 0)) === 1,
         'course_type_id' => (int) ($row['course_type'] ?? 0),
         'course_parent_type_id' => $parent_type_id,
-        'online' => ((int) ($row['online_course'] ?? 0)) === 1,
+        'online_course' => ((int) ($row['online_course'] ?? 0)) === 1,
         'language_id' => (int) ($row['language'] ?? 0),
         'institution_id' => (int) ($row['institution'] ?? 0),
         'city_id' => $city_id,
         'country_id' => $country_id,
         'approved' => ((int) ($row['approved'] ?? 0)) === 1,
+        'active' => ((int) ($row['active'] ?? 0)) === 1,
+        'deleted' => ((int) ($row['archived'] ?? 0)) === 1,
         'lon' => $row['lon'] !== NULL ? (float) $row['lon'] : NULL,
         'lat' => $row['lat'] !== NULL ? (float) $row['lat'] : NULL,
         'created' => $created_ts > 0 ? gmdate('c', $created_ts) : NULL,
         'updated' => $updated_ts > 0 ? gmdate('c', $updated_ts) : NULL,
+        'last_reminder' => $last_reminder_ts > 0 ? gmdate('c', $last_reminder_ts) : NULL,
         'deletion_reason_id' => ((int) ($row['archived'] ?? 0) === 1) ? 1 : NULL,
         'deletion_reason' => ((int) ($row['archived'] ?? 0) === 1) ? ['id' => 1, 'name' => 'expired'] : NULL,
         'city' => [
@@ -375,6 +405,7 @@ HTML;
         'discipline' => $this->termObjects($discipline_terms),
         'tadirah_object' => $this->termObjects($object_terms),
         'tadirah_technique' => $this->termObjects($technique_terms),
+        'external_resources' => $external_resources[$course_id] ?? [],
         '_sort' => [
           'id' => (int) $row['id'],
           'name' => mb_strtolower((string) ($row['title'] ?? '')),
@@ -397,6 +428,45 @@ HTML;
     unset($course_row);
 
     return $rows;
+  }
+
+  /**
+   * Loads external resources grouped by their course identifier.
+   *
+   * @return array<int, array<int, array<string, mixed>>>
+   *   External resources keyed by course ID.
+   */
+  private function externalResourcesByCourse(int $course_id = 0): array {
+    $query = $this->database->select('dhcr_external_resource', 'er');
+    $query->fields('er', [
+      'id', 'course', 'title', 'resource_url__uri', 'resource_type',
+      'affiliation', 'visible', 'created', 'changed',
+    ]);
+    if ($course_id > 0) {
+      $query->condition('er.course', $course_id);
+    }
+    $query->orderBy('er.id', 'ASC');
+
+    $resources = [];
+    foreach ($query->execute() as $record) {
+      $row = (array) $record;
+      $resource_course_id = (int) ($row['course'] ?? 0);
+      $created_ts = (int) ($row['created'] ?? 0);
+      $changed_ts = (int) ($row['changed'] ?? 0);
+      $resources[$resource_course_id][] = [
+        'id' => (int) ($row['id'] ?? 0),
+        'course_id' => $resource_course_id,
+        'label' => (string) ($row['title'] ?? ''),
+        'url' => (string) ($row['resource_url__uri'] ?? ''),
+        'type' => (string) ($row['resource_type'] ?? ''),
+        'affiliation' => (string) ($row['affiliation'] ?? ''),
+        'visible' => ((int) ($row['visible'] ?? 0)) === 1,
+        'created' => $created_ts > 0 ? gmdate('c', $created_ts) : NULL,
+        'modified' => $changed_ts > 0 ? gmdate('c', $changed_ts) : NULL,
+      ];
+    }
+
+    return $resources;
   }
 
   /**

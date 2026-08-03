@@ -1,5 +1,14 @@
+dhcr_api.index:
+  path: '/api/v2'
+  defaults:
+    _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::index'
+    _title: 'The Digital Humanities Course Registry API'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
 dhcr_api.docs:
-  path: '/api/v1/docs'
+  path: '/api/v2/docs'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::docs'
   requirements:
@@ -7,7 +16,7 @@ dhcr_api.docs:
   methods: [GET]
 
 dhcr_api.openapi_json:
-  path: '/api/v1/openapi.json'
+  path: '/api/v2/openapi.json'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::openapiJson'
   requirements:
@@ -15,7 +24,7 @@ dhcr_api.openapi_json:
   methods: [GET]
 
 dhcr_api.courses_index:
-  path: '/api/v1/courses/index'
+  path: '/api/v2/courses/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::coursesIndex'
   requirements:
@@ -23,7 +32,7 @@ dhcr_api.courses_index:
   methods: [GET]
 
 dhcr_api.courses_count:
-  path: '/api/v1/courses/count'
+  path: '/api/v2/courses/count'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::coursesCount'
   requirements:
@@ -31,16 +40,16 @@ dhcr_api.courses_count:
   methods: [GET]
 
 dhcr_api.courses_view:
-  path: '/api/v1/courses/view/{courseId}'
+  path: '/api/v2/courses/view/{courseId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::coursesView'
   requirements:
     _access: 'TRUE'
-    courseId: '\\d+'
+    courseId: '\d+'
   methods: [GET]
 
 dhcr_api.countries_index:
-  path: '/api/v1/countries/index'
+  path: '/api/v2/countries/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'countries'
@@ -49,18 +58,18 @@ dhcr_api.countries_index:
   methods: [GET]
 
 dhcr_api.countries_view:
-  path: '/api/v1/countries/view/{countryId}'
+  path: '/api/v2/countries/view/{countryId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'countries'
     id_key: 'countryId'
   requirements:
     _access: 'TRUE'
-    countryId: '\\d+'
+    countryId: '\d+'
   methods: [GET]
 
 dhcr_api.cities_index:
-  path: '/api/v1/cities/index'
+  path: '/api/v2/cities/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'cities'
@@ -69,18 +78,18 @@ dhcr_api.cities_index:
   methods: [GET]
 
 dhcr_api.cities_view:
-  path: '/api/v1/cities/view/{cityId}'
+  path: '/api/v2/cities/view/{cityId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'cities'
     id_key: 'cityId'
   requirements:
     _access: 'TRUE'
-    cityId: '\\d+'
+    cityId: '\d+'
   methods: [GET]
 
 dhcr_api.institutions_index:
-  path: '/api/v1/institutions/index'
+  path: '/api/v2/institutions/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'institutions'
@@ -89,18 +98,18 @@ dhcr_api.institutions_index:
   methods: [GET]
 
 dhcr_api.institutions_view:
-  path: '/api/v1/institutions/view/{institutionId}'
+  path: '/api/v2/institutions/view/{institutionId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'institutions'
     id_key: 'institutionId'
   requirements:
     _access: 'TRUE'
-    institutionId: '\\d+'
+    institutionId: '\d+'
   methods: [GET]
 
 dhcr_api.languages_index:
-  path: '/api/v1/languages/index'
+  path: '/api/v2/languages/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'languages'
@@ -109,18 +118,18 @@ dhcr_api.languages_index:
   methods: [GET]
 
 dhcr_api.languages_view:
-  path: '/api/v1/languages/view/{languageId}'
+  path: '/api/v2/languages/view/{languageId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'languages'
     id_key: 'languageId'
   requirements:
     _access: 'TRUE'
-    languageId: '\\d+'
+    languageId: '\d+'
   methods: [GET]
 
 dhcr_api.course_types_index:
-  path: '/api/v1/course_types/index'
+  path: '/api/v2/course_types/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'course_types'
@@ -129,18 +138,18 @@ dhcr_api.course_types_index:
   methods: [GET]
 
 dhcr_api.course_types_view:
-  path: '/api/v1/course_types/view/{courseTypeId}'
+  path: '/api/v2/course_types/view/{courseTypeId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'course_types'
     id_key: 'courseTypeId'
   requirements:
     _access: 'TRUE'
-    courseTypeId: '\\d+'
+    courseTypeId: '\d+'
   methods: [GET]
 
 dhcr_api.course_parent_types_index:
-  path: '/api/v1/course_parent_types/index'
+  path: '/api/v2/course_parent_types/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'course_parent_types'
@@ -149,18 +158,18 @@ dhcr_api.course_parent_types_index:
   methods: [GET]
 
 dhcr_api.course_parent_types_view:
-  path: '/api/v1/course_parent_types/view/{courseParentTypeId}'
+  path: '/api/v2/course_parent_types/view/{courseParentTypeId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'course_parent_types'
     id_key: 'courseParentTypeId'
   requirements:
     _access: 'TRUE'
-    courseParentTypeId: '\\d+'
+    courseParentTypeId: '\d+'
   methods: [GET]
 
 dhcr_api.course_duration_units_index:
-  path: '/api/v1/course_duration_units/index'
+  path: '/api/v2/course_duration_units/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'course_duration_units'
@@ -169,18 +178,18 @@ dhcr_api.course_duration_units_index:
   methods: [GET]
 
 dhcr_api.course_duration_units_view:
-  path: '/api/v1/course_duration_units/view/{courseDurationUnitId}'
+  path: '/api/v2/course_duration_units/view/{courseDurationUnitId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'course_duration_units'
     id_key: 'courseDurationUnitId'
   requirements:
     _access: 'TRUE'
-    courseDurationUnitId: '\\d+'
+    courseDurationUnitId: '\d+'
   methods: [GET]
 
 dhcr_api.deletion_reasons_index:
-  path: '/api/v1/deletion_reasons/index'
+  path: '/api/v2/deletion_reasons/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'deletion_reasons'
@@ -189,18 +198,18 @@ dhcr_api.deletion_reasons_index:
   methods: [GET]
 
 dhcr_api.deletion_reasons_view:
-  path: '/api/v1/deletion_reasons/view/{deletionReasonId}'
+  path: '/api/v2/deletion_reasons/view/{deletionReasonId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'deletion_reasons'
     id_key: 'deletionReasonId'
   requirements:
     _access: 'TRUE'
-    deletionReasonId: '\\d+'
+    deletionReasonId: '\d+'
   methods: [GET]
 
 dhcr_api.disciplines_index:
-  path: '/api/v1/disciplines/index'
+  path: '/api/v2/disciplines/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'disciplines'
@@ -209,18 +218,18 @@ dhcr_api.disciplines_index:
   methods: [GET]
 
 dhcr_api.disciplines_view:
-  path: '/api/v1/disciplines/view/{disciplineId}'
+  path: '/api/v2/disciplines/view/{disciplineId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'disciplines'
     id_key: 'disciplineId'
   requirements:
     _access: 'TRUE'
-    disciplineId: '\\d+'
+    disciplineId: '\d+'
   methods: [GET]
 
 dhcr_api.tadirah_objects_index:
-  path: '/api/v1/tadirah_objects/index'
+  path: '/api/v2/tadirah_objects/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'tadirah_objects'
@@ -229,18 +238,18 @@ dhcr_api.tadirah_objects_index:
   methods: [GET]
 
 dhcr_api.tadirah_objects_view:
-  path: '/api/v1/tadirah_objects/view/{tadirahObjectId}'
+  path: '/api/v2/tadirah_objects/view/{tadirahObjectId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'tadirah_objects'
     id_key: 'tadirahObjectId'
   requirements:
     _access: 'TRUE'
-    tadirahObjectId: '\\d+'
+    tadirahObjectId: '\d+'
   methods: [GET]
 
 dhcr_api.tadirah_techniques_index:
-  path: '/api/v1/tadirah_techniques/index'
+  path: '/api/v2/tadirah_techniques/index'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterIndex'
     resource: 'tadirah_techniques'
@@ -249,12 +258,12 @@ dhcr_api.tadirah_techniques_index:
   methods: [GET]
 
 dhcr_api.tadirah_techniques_view:
-  path: '/api/v1/tadirah_techniques/view/{tadirahTechniqueId}'
+  path: '/api/v2/tadirah_techniques/view/{tadirahTechniqueId}'
   defaults:
     _controller: '\Drupal\dhcr_api\Controller\ApiV1Controller::masterView'
     resource: 'tadirah_techniques'
     id_key: 'tadirahTechniqueId'
   requirements:
     _access: 'TRUE'
-    tadirahTechniqueId: '\\d+'
+    tadirahTechniqueId: '\d+'
   methods: [GET]

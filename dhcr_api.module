@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for the DHCR API module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function dhcr_api_theme($existing, $type, $theme, $path): array {
+  return [
+    'dhcr_api_index' => [
+      'variables' => [],
+      'template' => 'dhcr-api-index',
+    ],
+  ];
+}
