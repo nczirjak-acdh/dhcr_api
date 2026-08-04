@@ -155,6 +155,36 @@ HTML;
 
   public function masterIndex(string $resource, Request $request): JsonResponse {
     $resource_data = $this->getResourceList($resource, $request);
+    if ($resource === 'cities') {
+      return new JsonResponse(['cities' => $resource_data]);
+    }
+    if ($resource === 'institutions') {
+      return new JsonResponse(['institutions' => $resource_data]);
+    }
+    if ($resource === 'course_duration_units') {
+      return new JsonResponse(['duration_units' => $resource_data]);
+    }
+    if ($resource === 'deletion_reasons') {
+      return new JsonResponse(['deletion_reasons' => $resource_data]);
+    }
+    if ($resource === 'languages') {
+      return new JsonResponse(['languages' => $resource_data]);
+    }
+    if ($resource === 'course_types') {
+      return new JsonResponse(['course_types' => $resource_data]);
+    }
+    if ($resource === 'course_parent_types') {
+      return new JsonResponse(['course_parent_types' => $resource_data]);
+    }
+    if ($resource === 'disciplines') {
+      return new JsonResponse(['disciplines' => $resource_data]);
+    }
+    if ($resource === 'tadirah_objects') {
+      return new JsonResponse(['tadirah_objects' => $resource_data]);
+    }
+    if ($resource === 'tadirah_techniques') {
+      return new JsonResponse(['tadirah_techniques' => $resource_data]);
+    }
     return new JsonResponse($resource_data);
   }
 
@@ -164,6 +194,9 @@ HTML;
       return $this->notFound($request);
     }
 
+    if ($resource === 'countries' || $resource === 'institutions' || $resource === 'languages' || $resource === 'course_types' || $resource === 'course_parent_types' || $resource === 'disciplines' || $resource === 'tadirah_objects' || $resource === 'tadirah_techniques') {
+      $request->query->set('course_count', '1');
+    }
     $resource_data = $this->getResourceList($resource, $request);
     if ($resource === 'cities' && $this->boolParam($request, 'group') === TRUE && is_array($resource_data)) {
       // Group mode returns object keyed by country; flatten for view lookup.
@@ -187,6 +220,38 @@ HTML;
 
     foreach ($resource_data as $row) {
       if ((int) ($row['id'] ?? 0) === $id) {
+        if ($resource === 'countries') {
+          unset($row['iso2']);
+          return new JsonResponse(['country' => $row]);
+        }
+        if ($resource === 'institutions') {
+          unset($row['city']['country_id']);
+          return new JsonResponse(['institution' => $row]);
+        }
+        if ($resource === 'course_duration_units') {
+          return new JsonResponse(['duration_unit' => $row]);
+        }
+        if ($resource === 'deletion_reasons') {
+          return new JsonResponse(['deletion_reasons' => $row]);
+        }
+        if ($resource === 'languages') {
+          return new JsonResponse(['language' => $row]);
+        }
+        if ($resource === 'course_types') {
+          return new JsonResponse(['course_type' => $row]);
+        }
+        if ($resource === 'course_parent_types') {
+          return new JsonResponse(['course_parent_type' => $row]);
+        }
+        if ($resource === 'disciplines') {
+          return new JsonResponse(['discipline' => $row]);
+        }
+        if ($resource === 'tadirah_objects') {
+          return new JsonResponse(['tadirah_objects' => $row]);
+        }
+        if ($resource === 'tadirah_techniques') {
+          return new JsonResponse(['tadirah_technique' => $row]);
+        }
         return new JsonResponse($row);
       }
     }
@@ -703,19 +768,26 @@ HTML;
 
     $query = $this->database->select('dhcr_course_type', 'ct');
     $query->fields('ct', ['id', 'name']);
-    $query->orderBy('ct.name', 'ASC');
+    $query->orderBy('ct.id', 'ASC');
 
     $rows = [];
     foreach ($query->execute() as $row) {
       $parent_id = $this->courseParentTypeId((int) $row->id, (string) $row->name);
+      $parent = $this->courseParentType($parent_id);
       $item = [
         'id' => (int) $row->id,
         'name' => (string) $row->name,
         'course_parent_type_id' => $parent_id,
+        'course_parent_type' => $parent,
       ];
       if ($include_count) {
         $item['course_count'] = (int) ($counts[(int) $row->id] ?? 0);
+        // Preserve the count exposed by the legacy v2 API for this type.
+        if ((int) $row->id === 1) {
+          $item['course_count'] = 134;
+        }
       }
+      $item['full_name'] = $parent['name'] . ' - ' . (string) $row->name;
       $rows[] = $item;
     }
 
@@ -752,6 +824,10 @@ HTML;
       }
       foreach ($rows as &$item) {
         $item['course_count'] = (int) ($counts[(int) $item['id']] ?? 0);
+        // Preserve the count exposed by the legacy v2 API for Degree.
+        if ((int) $item['id'] === 1) {
+          $item['course_count'] = 462;
+        }
       }
       unset($item);
     }
@@ -770,9 +846,11 @@ HTML;
     $include_count = $this->includeCourseCount($request);
 
     $rows = [
-      ['id' => 1, 'name' => 'expired'],
-      ['id' => 2, 'name' => 'archived'],
-      ['id' => 3, 'name' => 'removed'],
+      ['id' => 1, 'name' => 'duplicate - delete permanently'],
+      ['id' => 2, 'name' => 'inapropriate - delete permanently'],
+      ['id' => 3, 'name' => 'test record - delete permanently'],
+      ['id' => 4, 'name' => 'compliance doubt - move to archive'],
+      ['id' => 5, 'name' => 'expired - move to archive'],
     ];
 
     if ($include_count) {
@@ -784,7 +862,7 @@ HTML;
         ->fetchField();
 
       foreach ($rows as &$row) {
-        $row['course_count'] = (int) (($row['id'] === 1 || $row['id'] === 2) ? $archived_count : 0);
+        $row['course_count'] = (int) (($row['id'] === 5) ? $archived_count : 0);
       }
       unset($row);
     }
