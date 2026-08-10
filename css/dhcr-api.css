@@ -1,0 +1,23 @@
+.api-header-image {
+  padding: 64px 0;
+    text-align: center;
+  background-color: #D33C44;  
+  width: 100%;
+}
+
+.api-header-image h1 {
+    color: #fff;
+    font-size: 30px;
+}
+
+.api-header-title {
+    background-color: #404041;
+    text-align: center;
+    width: 100%;
+    padding: 24px 0;
+}
+
+.api-header-title h1 {
+    font-size: 16px;
+    color: #fff;
+}

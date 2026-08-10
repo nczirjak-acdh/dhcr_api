@@ -41,6 +41,11 @@ final class ApiV1Controller extends ControllerBase {
   public function index(): array {
     return [
       '#theme' => 'dhcr_api_index',
+      '#attached' => [
+        'library' => [
+          'dhcr_api/index',
+        ],
+      ],
     ];
   }
 
